@@ -19,8 +19,10 @@ public class SecurityConfig {
         return http
                 .authorizeHttpRequests(
                         authorizeConfig -> {
-                            authorizeConfig.requestMatchers("/private").authenticated();
-                            authorizeConfig.anyRequest().permitAll();
+                            authorizeConfig.requestMatchers("/").permitAll();
+                            authorizeConfig.requestMatchers("/error").permitAll();
+                            authorizeConfig.requestMatchers("/favicon.ico").permitAll();
+                            authorizeConfig.anyRequest().authenticated();
                         }
                 )
                 .formLogin(Customizer.withDefaults())
