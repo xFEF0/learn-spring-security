@@ -26,4 +26,15 @@ public class SecurityConfig {
                 .formLogin(Customizer.withDefaults())
                 .build();
     }
+
+    @Bean
+    public UserDetailsService userDetailsService() {
+        return new InMemoryUserDetailsManager(
+                User.builder()
+                        .username("fefo")
+                        .password("{noop}password")
+                        .authorities("ROLE_user")
+                        .build()
+        );
+    }
 }
