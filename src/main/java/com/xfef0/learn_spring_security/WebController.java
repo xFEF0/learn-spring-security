@@ -1,6 +1,7 @@
 package com.xfef0.learn_spring_security;
 
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,7 +17,9 @@ public class WebController {
     }
 
     @GetMapping("/private")
-    public String privatePage(Authentication authentication) {
+    public String privatePage() {
+        // Thread local, not shared with other threads
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         return "Welcome to the VIP room ~[ " +
                 getName(authentication)
                 + " ]~ 🥳☕";
