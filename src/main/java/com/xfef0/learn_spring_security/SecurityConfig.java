@@ -26,6 +26,7 @@ public class SecurityConfig {
                         }
                 )
                 .formLogin(Customizer.withDefaults())
+                .oauth2Login(Customizer.withDefaults())
                 .build();
     }
 
