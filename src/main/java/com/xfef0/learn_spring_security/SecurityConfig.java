@@ -45,4 +45,14 @@ public class SecurityConfig {
                         .build()
         );
     }
+
+    @Bean
+    public ApplicationListener<AuthenticationSuccessEvent> authenticationSuccessListener() {
+        return event -> {
+            System.out.printf("🎉 SUCCESS [%s] %s\n",
+                    event.getAuthentication().getClass().getSimpleName(),
+                    event.getAuthentication().getName()
+            );
+        };
+    }
 }
