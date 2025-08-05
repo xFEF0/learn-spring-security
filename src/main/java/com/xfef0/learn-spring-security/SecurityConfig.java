@@ -39,15 +39,15 @@ public class SecurityConfig {
                             new ObjectPostProcessor<AuthenticationProvider>() {
                                 @Override
                                 public <O extends AuthenticationProvider> O postProcess(O object) {
-                                    return (O) new RateLimitedAuthenticationProvider(object);
+                                    return (O) new com.xfef0.learn_spring_security.RateLimitedAuthenticationProvider(object);
                                 }
                             }
                     );
                 })
-                .apply(new RobotLoginConfigurer()
+                .apply(new com.xfef0.learn_spring_security.RobotLoginConfigurer()
                             .password("beep-boop")
                             .password("boop-beep")).and() // DEPRECATED!
-                .authenticationProvider(new FefoAuthenticationProvider())
+                .authenticationProvider(new com.xfef0.learn_spring_security.FefoAuthenticationProvider())
                 .build();
     }
 

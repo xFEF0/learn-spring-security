@@ -15,14 +15,14 @@ public class RobotLoginConfigurer extends AbstractHttpConfigurer<RobotLoginConfi
     @Override
     public void init(HttpSecurity http) throws Exception {
         http.authenticationProvider(
-                new RobotAuthenticationProvider(passwords)
+                new com.xfef0.learn_spring_security.RobotAuthenticationProvider(passwords)
         );
     }
 
     @Override
     public void configure(HttpSecurity http) throws Exception {
         AuthenticationManager authManager = http.getSharedObject(AuthenticationManager.class);
-        http.addFilterBefore(new RobotFilter(authManager), AuthorizationFilter.class);
+        http.addFilterBefore(new com.xfef0.learn_spring_security.RobotFilter(authManager), AuthorizationFilter.class);
     }
 
     public RobotLoginConfigurer password(String password) {

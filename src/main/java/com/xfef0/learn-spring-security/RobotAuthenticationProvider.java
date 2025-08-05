@@ -27,15 +27,15 @@ public class RobotAuthenticationProvider implements AuthenticationProvider {
            return RobotAuthentication.authenticated();
         */
         return Optional.of(authentication)
-                .map(RobotAuthentication.class::cast)
-                .map(RobotAuthentication::getPassword)
+                .map(com.xfef0.learn_spring_security.RobotAuthentication.class::cast)
+                .map(com.xfef0.learn_spring_security.RobotAuthentication::getPassword)
                 .filter(passwords::contains)
-                .map(password -> RobotAuthentication.authenticated())
+                .map(password -> com.xfef0.learn_spring_security.RobotAuthentication.authenticated())
                 .orElseThrow(() -> new BadCredentialsException("🚫 You are not Ms Robot 🤖"));
     }
 
     @Override
     public boolean supports(Class<?> authentication) {
-        return RobotAuthentication.class.isAssignableFrom(authentication);
+        return com.xfef0.learn_spring_security.RobotAuthentication.class.isAssignableFrom(authentication);
     }
 }

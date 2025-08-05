@@ -38,7 +38,7 @@ public class RobotFilter extends OncePerRequestFilter {
 
         // 1. Authentication decision
         String password = request.getHeader(HEADER_NAME);
-        RobotAuthentication authRequest = RobotAuthentication.unauthenticated(password);
+        com.xfef0.learn_spring_security.RobotAuthentication authRequest = com.xfef0.learn_spring_security.RobotAuthentication.unauthenticated(password);
         try {
             Authentication authentication = authenticationManager.authenticate(authRequest);
 
